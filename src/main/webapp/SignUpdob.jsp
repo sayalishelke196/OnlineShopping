@@ -17,21 +17,20 @@
         <input type="date" name="dob" placeholder="Enter Date"
                title="Enter only Date" required>
         
-        
            <div class="buttons">
     			<button type="submit" class="btn">Next</button>
     			<button type="reset" class="btn btn-clear">Reset</button>
 			</div>
            
-            
         </div>
     </form>
 </div>
 <%
-// Save the user ID in session
-if(request.getParameter("dob") != null){
-    session.setAttribute("dob", request.getParameter("dob"));
-}
+    if(request.getParameter("pa") != null){
+        session.setAttribute("pa", request.getParameter("pa"));
+        response.sendRedirect("SignUpdob.jsp");
+        return;
+    }
 %>
 </body>
 </html>

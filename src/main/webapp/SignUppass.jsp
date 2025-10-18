@@ -17,21 +17,22 @@
         <input type="text" name="pa" placeholder="Enter Password"
                title="Enter only Digit With Special Character" required>
         
-        
            <div class="buttons">
     			<button type="submit" class="btn">Next</button>
     			<button type="reset" class="btn btn-clear">Reset</button>
 			</div>
            
-            <%
-    // Save the user ID in session
-    if(request.getParameter("pa") != null){
-        session.setAttribute("pa", request.getParameter("pa"));
-    }
-%>
         </div>
     </form>
 </div>
 
+<%
+   
+    if(request.getParameter("em") != null){
+        session.setAttribute("em", request.getParameter("em"));
+        response.sendRedirect("SignUppass.jsp"); 
+        return;
+    }
+%>
 </body>
 </html>

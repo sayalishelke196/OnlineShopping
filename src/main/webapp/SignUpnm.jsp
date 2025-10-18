@@ -20,20 +20,20 @@
            title="Please enter letters only" 
            required>
         
-        
            <div class="buttons">
     			<button type="submit" class="btn">Next</button>
     			<button type="reset" class="btn btn-clear">Reset</button>
 			</div>
            
-            
         </div>
     </form>
 </div>
 <%
-    // Save the user ID in session
-    if(request.getParameter("name") != null){
-        session.setAttribute("name", request.getParameter("name"));
+    //from the PREVIOUS page (uid) and redirect
+    if(request.getParameter("uid") != null){
+        session.setAttribute("uid", request.getParameter("uid"));
+        response.sendRedirect("SignUpnm.jsp");
+        return; 
     }
 %>
 </body>

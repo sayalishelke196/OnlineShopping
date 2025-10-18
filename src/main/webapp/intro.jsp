@@ -30,11 +30,10 @@
 	</div>
 
 	<script>
-    // Wait for 10 seconds, then hide intro and show main content
     setTimeout(() => {
         document.getElementById("intro").style.display = "none";
         document.getElementById("main").style.display = "block";
-    }, 3000); // 10 seconds = 10000 milliseconds
+    }, 3000); 
 </script>
 
 </body>

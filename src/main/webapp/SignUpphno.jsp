@@ -14,7 +14,7 @@
     <p>Please fill in your details below</p>
 
     <form action="SignUpgen.jsp" method="post">
-        <input type="text" id="phno" name="phone" 
+        <input type="text" id="phno" name="phno" 
            placeholder="Enter your phone number" 
            pattern="\d{10}" 
            title="Please enter a 10-digit number" 
@@ -26,14 +26,14 @@
     			<button type="reset" class="btn btn-clear">Reset</button>
 			</div>
            
-            
         </div>
     </form>
 </div>
 <%
-    // Save the user ID in session
-    if(request.getParameter("phno") != null){
-        session.setAttribute("phno", request.getParameter("phno"));
+    if(request.getParameter("dob") != null){
+        session.setAttribute("dob", request.getParameter("dob"));
+        response.sendRedirect("SignUpphno.jsp");
+        return;
     }
 %>
 </body>

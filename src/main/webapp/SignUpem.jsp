@@ -17,20 +17,19 @@
         <input type="email" name="em" placeholder="Enter email"
                title="Enter only Text" required>
         
-        
            <div class="buttons">
     			<button type="submit" class="btn">Next</button>
     			<button type="reset" class="btn btn-clear">Reset</button>
 			</div>
            
-            
         </div>
     </form>
 </div>
 <%
-    // Save the user ID in session
-    if(request.getParameter("em") != null){
-        session.setAttribute("em", request.getParameter("em"));
+    if(request.getParameter("name") != null){
+        session.setAttribute("name", request.getParameter("name"));
+        response.sendRedirect("SignUpem.jsp");
+        return;
     }
 %>
 </body>

@@ -13,7 +13,7 @@
     <h1>Create Your Account</h1>
     <p>Please fill in your details below</p>
 
-    <form action="SignUpAction.jsp" method="post">
+    <form action="SignUpAction.jsp" method="post"> 
         <label><input type="radio" name="gn" value="Male" required> Male</label>
         <label><input type="radio" name="gn" value="Female" required> Female</label>
         <label><input type="radio" name="gn" value="Other" required> Other</label>
@@ -26,8 +26,10 @@
 </div>
 
 <%
-    if(request.getParameter("gn") != null){
-        session.setAttribute("gn", request.getParameter("gn"));
+    if(request.getParameter("phno") != null){
+        session.setAttribute("phno", request.getParameter("phno"));
+        response.sendRedirect("SignUpgen.jsp"); 
+        return;
     }
 %>
 </body>
