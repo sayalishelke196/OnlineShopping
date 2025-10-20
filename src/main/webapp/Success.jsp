@@ -3,7 +3,7 @@ String msg = request.getParameter("msg");
 if("valid".equals(msg)){
 %>
 <h2 style="color:green;">Account Registered Successfully!</h2>
-<a href="index.jsp">Go to Login</a>
+<a href="login.jsp">Go to Login</a>
 <%
 } else {
 %>
