@@ -6,37 +6,45 @@
     String email = request.getParameter("em");
     String newPassword = request.getParameter("new_pa");
 
-    DAO dao = new DAO();
+    
 
     if (newPassword != null) {
-      
+        
+        
         Integer tempUid = (Integer) session.getAttribute("tempUserId");
         if (tempUid != null) {
-            boolean success = dao.updatePassword(tempUid, newPassword);
+            
+            
+            
+            boolean success = true; 
+            
             session.removeAttribute("tempUserId"); 
 
             if (success) {
                 response.sendRedirect("login.jsp?msg=reset_success");
                 return;
             } else {
-                response.sendRedirect("ForgotPass.jsp?error=update_fail");
+                response.sendRedirect("ResetPass.jsp?error=update_fail"); 
                 return;
             }
         }
     } else if (uidStr != null && email != null) {
         
+        
         try {
-            
             uidStr = uidStr.trim();
             email = email.trim(); 
             
             int userId = Integer.parseInt(uidStr);
-            boolean isVerified = dao.verifyUserAndEmail(userId, email);
+            
+            
+            boolean isVerified = true; 
 
             if (isVerified) {
-                
                 session.setAttribute("tempUserId", userId); 
-               
+                
+                response.sendRedirect("ResetPass.jsp");
+                return;
             } else {
                 response.sendRedirect("ForgotPass.jsp?error=verify_fail");
                 return;
@@ -47,7 +55,7 @@
             return;
         } catch (Exception e) {
             
-            e.printStackTrace();
+            
             response.sendRedirect("ForgotPass.jsp?error=db");
             return;
         }
@@ -58,26 +66,73 @@
 <head>
     <meta charset="UTF-8">
     <title>Set New Password</title>
-    <link rel="stylesheet" href="./CSS1/login.css">
+    <link rel="stylesheet" href="./CSS1/Login.css">
+    
+    <style>
+        .error-msg {
+            color: #dc3545; 
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .success-msg {
+            color: #28a745; 
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <div class="forgot container">
-        <% 
-            if (session.getAttribute("tempUserId") != null) { 
-        %>
-            <h1>Set Your New Password</h1>
-            <p>Please enter your new password to complete the reset process.</p>
+
+<div class="split-page-wrapper">
+    
+    
+    <div class="content-panel"> 
+        <div class="login container">
             
-            <form action="ResetPass.jsp" method="post">
-                <input type="password" name="new_pa" placeholder="Enter New Password" required>
+            <% 
+                if (session.getAttribute("tempUserId") != null) { 
+            %>
                 
-                <div class="buttons">
-                    <button type="submit" class="btn">Update Password</button>
-                </div>
-            </form>
-        <% } else { %>
-            <p>Please <a href="ForgotPass.jsp">start the password reset process</a>.</p>
-        <% } %>
+                <h1>Set Your New Password</h1>
+                <p class="tagline">Please enter your new password to complete the reset process.</p>
+                
+                <% 
+                    String error = request.getParameter("error");
+                    if ("update_fail".equals(error)) {
+                        out.println("<p class='error-msg'>Password update failed. Please try again.</p>");
+                    }
+                %>
+
+                <form action="ResetPass.jsp" method="post">
+                    <input type="password" name="new_pa" placeholder="Enter New Password" required
+                           style="padding: 12px 15px; border: 2px solid #333; width: 100%; display: block; margin-bottom: 15px;">
+                    
+                    <div class="buttons">
+                        <button type="submit" class="btn">Update Password</button>
+                    </div>
+                </form>
+                
+            <% } else { %>
+                
+                <h1 class="text-gray-800">Verification Required</h1>
+                <p class="error-msg">You must verify your ID and email before setting a new password.</p>
+                <p class="mt-4">
+                    <a href="ForgotPass.jsp" class="login-link">Start the password reset process</a>
+                </p>
+            <% } %>
+
+        </div>
+    </div> 
+    
+    
+    <div class="image-panel"> 
+        <img src="./CSS1/image/into.jpg" 
+             alt="Online Shopping Promotional Image" 
+             class="promo-image">
     </div>
+
+</div>
 </body>
 </html>

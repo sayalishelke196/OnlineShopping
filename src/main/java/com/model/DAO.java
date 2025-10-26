@@ -74,19 +74,20 @@ public class DAO {
 	}
 
 	 
-	 public boolean updatePassword(int userId, String newPassword) throws Exception {
-	    
-	     
-	     int rowsAffected = 0;
-	     Class.forName("com.mysql.cj.jdbc.Driver");
-	     try (Connection con = DriverManager.getConnection(URL, USER, PASS);
-	          PreparedStatement ps = con.prepareStatement(
-	              "UPDATE users SET password = ? WHERE userId = ?"
-	          )) {
-	         ps.setString(1, newPassword);
-	         ps.setInt(2, userId);
-	         rowsAffected = ps.executeUpdate();
-	     }
-	     return rowsAffected > 0; 
-	 }
+ public boolean updatePassword(int userId, String newPassword) throws Exception {
+	    int rowsAffected = 0;
+	    Class.forName("com.mysql.cj.jdbc.Driver");
+	    try (Connection con = DriverManager.getConnection(URL, USER, PASS);
+	         PreparedStatement ps = con.prepareStatement(
+	             "UPDATE users SET password = ? WHERE userId = ?"
+	         )) {
+	        ps.setString(1, newPassword);
+	        ps.setInt(2, userId);
+	        rowsAffected = ps.executeUpdate();
+	        System.out.println("DEBUG: Executed password update for User ID: " + userId + ". Rows affected: " + rowsAffected);
+	    }
+	        return rowsAffected > 0; 
+	  
+	  
 	}
+}
