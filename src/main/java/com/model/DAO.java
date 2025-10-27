@@ -1,11 +1,14 @@
 package com.model;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
 
 import javax.sql.rowset.JdbcRowSet;
 import javax.sql.rowset.RowSetFactory;
 import javax.sql.rowset.RowSetProvider;
+
+import com.model.Cart;
 
 public class DAO {
   
@@ -87,7 +90,62 @@ public class DAO {
 	        System.out.println("DEBUG: Executed password update for User ID: " + userId + ". Rows affected: " + rowsAffected);
 	    }
 	        return rowsAffected > 0; 
-	  
-	  
-	}
+ }  
+ 
+ public int addToCart(Cart c) throws Exception
+ {
+     int rows = 0;
+     Class.forName("com.mysql.cj.jdbc.Driver");
+     try (Connection con = DriverManager.getConnection(URL, USER, PASS);
+          PreparedStatement ps = con.prepareStatement(
+              "INSERT INTO cart (product_id, product_name, price, quantity, size, userId) VALUES (?,?,?,?,?,?)"
+          )) {
+         ps.setString(1, c.getProductId());
+         ps.setString(2, c.getProductName());
+         ps.setDouble(3, c.getPrice());
+         ps.setInt(4, c.getQuantity());
+         ps.setString(5, c.getSize()); 
+         ps.setInt(6, c.getUserId());
+         rows = ps.executeUpdate();
+     }
+     return rows;
+ }
+
+ public List<Cart> getUserCart(int userId) throws Exception
+ {
+     List<Cart> list = new ArrayList<>();
+     Class.forName("com.mysql.cj.jdbc.Driver");
+     try (Connection con = DriverManager.getConnection(URL, USER, PASS);
+          PreparedStatement ps = con.prepareStatement(
+              "SELECT * FROM cart WHERE userId = ?"
+          )) 
+     {
+         ps.setInt(1, userId);
+         ResultSet rs = ps.executeQuery();
+         while (rs.next()) {
+             Cart c = new Cart();
+             c.setCartId(rs.getInt("id"));
+             c.setProductId(rs.getString("product_id"));
+             c.setProductName(rs.getString("product_name"));
+             c.setPrice(rs.getDouble("price"));
+             c.setQuantity(rs.getInt("quantity"));
+             c.setSize(rs.getString("size"));
+             c.setUserId(rs.getInt("userId"));
+             list.add(c);
+         }
+     }
+     return list;
+ }
+
+ public boolean removeCartItem(int cartId) throws Exception 
+ {
+     int rows = 0;
+     Class.forName("com.mysql.cj.jdbc.Driver");
+     try (Connection con = DriverManager.getConnection(URL, USER, PASS);
+          PreparedStatement ps = con.prepareStatement("DELETE FROM cart WHERE id = ?")) {
+         ps.setInt(1, cartId);
+         rows = ps.executeUpdate();
+     }
+     return rows > 0;
+ }
 }
