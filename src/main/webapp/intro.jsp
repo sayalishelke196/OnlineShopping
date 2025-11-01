@@ -95,14 +95,14 @@
             const splash = document.getElementById('splash-screen');
             const main = document.getElementById('main-content');
             
-            // Wait 3000 milliseconds (3 seconds)
+
             setTimeout(() => {
-                // 1. Start the fade-out of the splash screen
+                
                 splash.classList.add('opacity-0');
 
-                // 2. Wait for the CSS transition (0.5s) to finish
+              
                 splash.addEventListener('transitionend', () => {
-                    // 3. Hide the splash screen completely and show main content
+                   
                     splash.classList.add('hidden');
                     main.classList.remove('hidden');
                 }, { once: true });

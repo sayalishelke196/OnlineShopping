@@ -1,62 +1,82 @@
 <%@page import="com.model.DAO"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%
-    String uidStr = request.getParameter("uid");
-    String email = request.getParameter("em");
+   
+    DAO dao = new DAO(); 
+    
+    
     String newPassword = request.getParameter("new_pa");
+    String confirmPassword = request.getParameter("confirm_pa"); 
 
     
+    String uidStr = request.getParameter("uid");
+    String email = request.getParameter("em");
 
-    if (newPassword != null) {
+    
+    if (newPassword != null && confirmPassword != null) {
         
-        
+     
+        if (!newPassword.equals(confirmPassword)) {
+            response.sendRedirect("ResetPass.jsp?error=mismatch");
+            return;
+        }
+
+      
         Integer tempUid = (Integer) session.getAttribute("tempUserId");
         if (tempUid != null) {
             
-            
-            
-            boolean success = true; 
-            
-            session.removeAttribute("tempUserId"); 
+            try {
+                
+                boolean success = dao.updatePassword(tempUid, newPassword); 
+                
+                
+                session.removeAttribute("tempUserId"); 
 
-            if (success) {
-                response.sendRedirect("login.jsp?msg=reset_success");
-                return;
-            } else {
-                response.sendRedirect("ResetPass.jsp?error=update_fail"); 
+                if (success) {
+                    
+                    response.sendRedirect("login.jsp?msg=reset_success");
+                    return;
+                } else {
+                   
+                    response.sendRedirect("ForgotPass.jsp?error=update_fail"); 
+                    return;
+                }
+            } catch (Exception e) {
+                System.err.println("DB Error during password update: " + e.getMessage());
+                session.removeAttribute("tempUserId"); // Clear session on critical error
+                response.sendRedirect("ForgotPass.jsp?error=db_error"); 
                 return;
             }
         }
-    } else if (uidStr != null && email != null) {
-        
+    } 
+    
+    
+    else if (uidStr != null && email != null) {
         
         try {
-            uidStr = uidStr.trim();
-            email = email.trim(); 
-            
-            int userId = Integer.parseInt(uidStr);
+            int userId = Integer.parseInt(uidStr.trim());
+            String trimmedEmail = email.trim(); 
             
             
-            boolean isVerified = true; 
+            boolean isVerified = dao.verifyUserAndEmail(userId, trimmedEmail); 
 
             if (isVerified) {
-                session.setAttribute("tempUserId", userId); 
                 
-                response.sendRedirect("ResetPass.jsp");
+                session.setAttribute("tempUserId", userId); 
+               
+                response.sendRedirect("ResetPass.jsp"); 
                 return;
             } else {
+                
                 response.sendRedirect("ForgotPass.jsp?error=verify_fail");
                 return;
             }
         } catch (NumberFormatException e) {
-           
             response.sendRedirect("ForgotPass.jsp?error=invalid_id_format");
             return;
         } catch (Exception e) {
-            
-            
-            response.sendRedirect("ForgotPass.jsp?error=db");
+            System.err.println("DB Error during verification: " + e.getMessage());
+            response.sendRedirect("ForgotPass.jsp?error=db_error"); 
             return;
         }
     } 
@@ -92,21 +112,27 @@
         <div class="login container">
             
             <% 
+                
                 if (session.getAttribute("tempUserId") != null) { 
             %>
                 
                 <h1>Set Your New Password</h1>
-                <p class="tagline">Please enter your new password to complete the reset process.</p>
+                <p class="tagline">Please enter and confirm your new password to complete the reset.</p>
                 
                 <% 
                     String error = request.getParameter("error");
-                    if ("update_fail".equals(error)) {
-                        out.println("<p class='error-msg'>Password update failed. Please try again.</p>");
+                    if ("mismatch".equals(error)) {
+                        out.println("<p class='error-msg'>Passwords do not match. Please re-enter them.</p>");
+                    } else if ("update_fail".equals(error)) {
+                        out.println("<p class='error-msg'>Password update failed. Please restart the reset process.</p>");
                     }
                 %>
 
                 <form action="ResetPass.jsp" method="post">
                     <input type="password" name="new_pa" placeholder="Enter New Password" required
+                           style="padding: 12px 15px; border: 2px solid #333; width: 100%; display: block; margin-bottom: 15px;">
+                    
+                    <input type="password" name="confirm_pa" placeholder="Confirm New Password" required
                            style="padding: 12px 15px; border: 2px solid #333; width: 100%; display: block; margin-bottom: 15px;">
                     
                     <div class="buttons">
@@ -117,7 +143,7 @@
             <% } else { %>
                 
                 <h1 class="text-gray-800">Verification Required</h1>
-                <p class="error-msg">You must verify your ID and email before setting a new password.</p>
+                <p class="error-msg">You must successfully verify your ID and email before setting a new password.</p>
                 <p class="mt-4">
                     <a href="ForgotPass.jsp" class="login-link">Start the password reset process</a>
                 </p>

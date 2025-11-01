@@ -5,16 +5,22 @@
     <meta charset="UTF-8">
     <title>ShopMart | Explore Products</title>
     <link rel="stylesheet" href="./CSS1/Home.css">
-</head>
+    </head>
 <body>
 
 <div class="hero">
+    <div class="search-section">
+        <form action="searchAction.jsp" method="get">
+            <input type="text" name="query" placeholder="Search for products..." required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
     <h1>Welcome to ShopMart</h1>
     <p>Tap any product to explore its world!</p>
 </div>
 
 <div class="product-gallery">
-    <!-- Electronics -->
     <div class="product" onclick="openProduct('laptop')">
     <img src="./CSS1/image/laptop.jpg" alt=""><div class="name">Laptop Pro X</div></div>
     <div class="product" onclick="openProduct('headphones')">
@@ -26,7 +32,6 @@
     <div class="product" onclick="openProduct('tablet')">
     <img src="./CSS1/image/tablet.jpg" alt=""><div class="name">Tab Ultra 10</div></div>
 
-    <!-- Fashion -->
     <div class="product" onclick="openProduct('tshirt')">
     <img src="./CSS1/image/tshirt.jpg" alt=""><div class="name">Urban T-Shirt</div></div>
     <div class="product" onclick="openProduct('jeans')">
@@ -38,7 +43,6 @@
     <div class="product" onclick="openProduct('handbag')">
     <img src="./CSS1/image/handbag.jpg" alt=""><div class="name">Velvet Handbag</div></div>
 
-    <!-- Beauty & Health -->
     <div class="product" onclick="openProduct('perfume')">
     <img src="./CSS1/image/perfume.jpg" alt=""><div class="name">Bloom Essence</div></div>
     <div class="product" onclick="openProduct('hairdryer')">
@@ -50,7 +54,6 @@
     <div class="product" onclick="openProduct('makeup')">
     <img src="./CSS1/image/makeup.jpg" alt=""><div class="name">Glam Studio Kit</div></div>
 
-    <!-- Home & Kitchen -->
     <div class="product" onclick="openProduct('coffee')">
     <img src="./CSS1/image/coffee.jpg" alt=""><div class="name">BrewMaster 2.0</div></div>
     <div class="product" onclick="openProduct('fridge')">
@@ -62,7 +65,6 @@
     <div class="product" onclick="openProduct('airfryer')">
     <img src="./CSS1/image/air fryer.jpg" alt=""><div class="name">Crispy Fryer</div></div>
 
-    <!-- Sports -->
     <div class="product" onclick="openProduct('football')">
     <img src="./CSS1/image/football.jpg" alt=""><div class="name">ProStrike Ball</div></div>
     <div class="product" onclick="openProduct('yogamat')">
@@ -74,7 +76,6 @@
     <div class="product" onclick="openProduct('treadmill')">
     <img src="./CSS1/image/treadmill.jpg" alt=""><div class="name">RunPro Smart</div></div>
 
-    <!-- Groceries -->
     <div class="product" onclick="openProduct('rice')">
     <img src="./CSS1/image/ricepack.jpg" alt=""><div class="name">Basmati Gold 5kg</div></div>
     <div class="product" onclick="openProduct('oil')">
@@ -86,7 +87,6 @@
     <div class="product" onclick="openProduct('tea')">
     <img src="./CSS1/image/tea.jpg" alt=""><div class="name">Green Leaf Tea</div></div>
 
-    <!-- Gadgets -->
     <div class="product" onclick="openProduct('drone')">
     <img src="./CSS1/image/droven.jpg" alt=""><div class="name">SkyZoom Drone</div></div>
     <div class="product" onclick="openProduct('earbuds')">
@@ -98,7 +98,6 @@
     <div class="product" onclick="openProduct('printer')">
     <img src="./CSS1/image/printer.jpg" alt=""><div class="name">PrintJet 500</div></div>
 
-    <!-- Extra -->
     <div class="product" onclick="openProduct('book')">
     <img src="./CSS1/image/book.jpg" alt=""><div class="name">Inspire Daily</div></div>
     <div class="product" onclick="openProduct('toys')">
@@ -117,5 +116,8 @@
     }
 </script>
 
+<footer class="footer">
+    <p>&copy; 2025 ShopMart. All rights reserved.</p>
+</footer>
 </body>
 </html>

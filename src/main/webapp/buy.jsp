@@ -1,32 +1,49 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<html>
-<head>
-<title>Checkout</title>
-<link rel="stylesheet" href="./CSS1/checkout.css">
-</head>
-<body>
-<h1>🧾 Checkout</h1>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.model.DAO, com.model.product" %>
 
-<form action="generatebill.jsp" method="post" class="checkout-form">
-    <label>Full Name:</label>
-    <input type="text" name="fullname" required>
+<%
+    
+    Object userIdObj = session.getAttribute("userId");
+    if (userIdObj == null) {
+        response.sendRedirect("login.jsp?message=Please log in to complete your purchase.");
+        return;
+    }
+    int userId = (Integer) userIdObj;
+    
+    
+    String productIdParam = request.getParameter("productId");
+    String productName = request.getParameter("productName");
+    String priceParam = request.getParameter("price");
+    String quantityParam = request.getParameter("quantity");
+    
+    int newOrderId = -1;
 
-    <label>Address:</label>
-    <textarea name="address" rows="3" required></textarea>
+    try {
+        int productId = Integer.parseInt(productIdParam);
+        double price = Double.parseDouble(priceParam);
+        int quantity = Integer.parseInt(quantityParam);
 
-    <label>Contact Number:</label>
-    <input type="text" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number">
+       
+        product p = new product();
+        p.setId(productId);
+        p.setName(productName);
+        p.setPrice(price);
 
-    <label>Payment Method:</label>
-    <select name="payment">
-        <option value="COD">Cash on Delivery</option>
-        <option value="UPI">UPI</option>
-        <option value="Card">Credit/Debit Card</option>
-    </select>
+        
+        DAO dao = new DAO();
+       
+        newOrderId = dao.placeSingleOrder(userId, p, quantity);
 
-    <input type="hidden" name="totalAmount" value="<%= request.getParameter("totalAmount") %>">
-
-    <button type="submit" class="btn">Generate Bill</button>
-</form>
-</body>
-</html>
+        if (newOrderId > 0) {
+            
+            response.sendRedirect("checkout.jsp?orderId=" + newOrderId);
+            return;
+        } else {
+            response.sendRedirect("Home.jsp?error=Single item purchase failed due to a server error.");
+        }
+        
+    } catch (Exception e) {
+        response.sendRedirect("Home.jsp?error=Server error during Buy Now process: " + e.getMessage());
+        System.err.println("Buy Now Action Error: " + e.getMessage());
+    }
+%>
